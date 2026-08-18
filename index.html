@@ -1,0 +1,1472 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth antialiased">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Angelo & Lucydelle — The Wedding Celebration</title>
+    
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- Typography -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@700&family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400&family=Great+Vibes&family=Montserrat:wght@200;300;400;500;600;700&family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;1,400&display=swap" rel="stylesheet">
+    
+    <!-- Lenis Script -->
+    <script src="https://unpkg.com/@studio-freight/lenis@1.0.34/dist/lenis.min.js"></script>
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        burgundy: '#58111A',
+                        deepBurgundy: '#3D0B12',
+                        oldrose: '#C48B8B',
+                        roseGold: '#E8B4B8',
+                        champagne: '#F7E7CE',
+                        goldGlow: '#F3E5AB',
+                        antiqueGold: '#D4AF37',
+                        pearl: '#FDFBF7',
+                        cream: '#FDFBF7',
+                        charcoal: '#2B2523',
+                        silkBg: '#FAF6F0',
+                        paper: '#FAF6F0',
+                        sage: '#8A9A86'
+                    },
+                    fontFamily: {
+                        playfair: ['"Playfair Display"', 'serif'],
+                        garamond: ['"Cormorant Garamond"', 'serif'],
+                        montserrat: ['"Montserrat"', 'sans-serif'],
+                        script: ['"Great Vibes"', 'cursive']
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        /* -------------------------------------------------------------
+           ENVELOPE OVERLAY STYLES
+        ------------------------------------------------------------- */
+        :root {
+            --bg-surface: #0f1422;
+            --envelope-burgundy: #520918;
+            --envelope-dark: #3b030e;
+            --envelope-light: #6a0e21;
+            --wax-red-base: #7e1224;
+            --wax-red-dark: #3d030e;
+            --wax-highlight: #e04d65;
+            --wax-gold-powder: rgba(212, 175, 55, 0.35);
+            --gold-accent: #d4af37;
+            --gold-glow: #fff0b8;
+        }
+
+        .envelope-overlay-screen {
+            position: fixed;
+            inset: 0;
+            z-index: 99999;
+            background-color: var(--bg-surface);
+            background-image: 
+              url('https://images.unsplash.com/photo-1526047932273-341f2a7631f9?auto=format&fit=crop&w=1200&q=80'),
+              url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='velvetNoise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.65' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23velvetNoise)' opacity='0.08'/%3E%3C/svg%3E"),
+              radial-gradient(circle at 50% 50%, rgba(20, 26, 45, 0.4) 0%, rgba(10, 14, 25, 0.85) 100%),
+              radial-gradient(circle at 50% 50%, #1a233d 0%, #0d111d 75%, #05070c 100%);
+            background-size: cover, cover, cover, cover;
+            background-position: center, center, center, center;
+            background-repeat: no-repeat;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            overflow: hidden;
+            transition: opacity 1.2s ease-in-out, visibility 1.2s ease-in-out;
+        }
+
+        .envelope-overlay-screen.dismissed {
+            opacity: 0;
+            visibility: hidden;
+            pointer-events: none;
+        }
+
+        .envelope-card {
+            position: relative;
+            width: 580px;
+            height: 380px;
+            max-width: 90vw;
+            background-color: var(--envelope-burgundy);
+            background-image: url('360_F_811118504_KGVFoyI3pWORwGYtoOJqAlwJ5AWp2NzZ.jpg');
+            background-size: cover;
+            background-position: center;
+            background-repeat: no-repeat;
+            border-radius: 3px;
+            box-shadow: 
+              0 35px 70px -10px rgba(0, 0, 0, 0.8),
+              0 15px 30px -5px rgba(13, 17, 29, 0.6);
+            cursor: pointer;
+            perspective: 1200px;
+            z-index: 2;
+        }
+
+        .paper-texture {
+            position: absolute;
+            inset: 0;
+            background-image: 
+              url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='paperGrain'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.8' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23paperGrain)' opacity='0.15'/%3E%3C/svg%3E"),
+              radial-gradient(circle at 50% 50%, rgba(255, 255, 255, 0.08) 0%, rgba(0, 0, 0, 0.25) 100%);
+            mix-blend-mode: overlay;
+            pointer-events: none;
+            z-index: 1;
+        }
+
+        .embossed-details {
+            position: absolute;
+            inset: 14px;
+            border: 1px solid transparent;
+            border-radius: 2px;
+            box-shadow: 
+              inset 1px 1px 2px rgba(0,0,0,0.6), 
+              inset -1px -1px 2px rgba(255,255,255,0.12),
+              1px 1px 1px rgba(255,255,255,0.1),
+              -1px -1px 1px rgba(0,0,0,0.5);
+            z-index: 2;
+            pointer-events: none;
+        }
+
+        .gold-corner {
+            position: absolute;
+            width: 32px;
+            height: 32px;
+            border: 1px solid var(--gold-accent);
+            opacity: 0.65;
+            z-index: 2;
+            pointer-events: none;
+        }
+        .gc-tl { top: 22px; left: 22px; border-right: none; border-bottom: none; }
+        .gc-tr { top: 22px; right: 22px; border-left: none; border-bottom: none; }
+        .gc-bl { bottom: 22px; left: 22px; border-right: none; border-top: none; }
+        .gc-br { bottom: 22px; right: 22px; border-left: none; border-top: none; }
+
+        .envelope-flap {
+            position: absolute;
+            background: var(--envelope-burgundy);
+        }
+
+        .flap-left {
+            top: 0; left: 0;
+            width: 52%; height: 100%;
+            clip-path: polygon(0 0, 100% 50%, 0 100%);
+            background: linear-gradient(to right, rgba(59, 3, 14, 0.85), rgba(82, 9, 24, 0.85));
+            z-index: 2;
+            filter: drop-shadow(2px 0px 6px rgba(0,0,0,0.3));
+        }
+
+        .flap-right {
+            top: 0; right: 0;
+            width: 52%; height: 100%;
+            clip-path: polygon(100% 0, 0 50%, 100% 100%);
+            background: linear-gradient(to left, rgba(59, 3, 14, 0.85), rgba(82, 9, 24, 0.85));
+            z-index: 2;
+            filter: drop-shadow(-2px 0px 6px rgba(0,0,0,0.3));
+        }
+
+        .flap-bottom {
+            bottom: 0; left: 0;
+            width: 100%; height: 58%;
+            clip-path: polygon(0 100%, 100% 100%, 50% 15%);
+            background: linear-gradient(to top, rgba(59, 3, 14, 0.9), rgba(106, 14, 33, 0.85));
+            z-index: 3;
+            filter: drop-shadow(0 -3px 8px rgba(0,0,0,0.35));
+        }
+
+        .envelope-top-flap {
+            position: absolute;
+            top: 0; left: 0;
+            width: 100%; height: 60%;
+            clip-path: polygon(0 0, 100% 0, 50% 100%);
+            background: linear-gradient(to bottom, rgba(106, 14, 33, 0.9), rgba(82, 9, 24, 0.85));
+            transform-origin: top center;
+            transition: transform 1s cubic-bezier(0.4, 0, 0.2, 1);
+            z-index: 5;
+            filter: drop-shadow(0 6px 14px rgba(0,0,0,0.45));
+        }
+
+        .envelope-card.open .envelope-top-flap {
+            transform: rotateX(180deg);
+            z-index: 1;
+        }
+
+        .wax-seal-wrapper {
+            position: absolute;
+            top: 60%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            z-index: 6;
+            transition: transform 0.6s cubic-bezier(0.34, 1.56, 0.64, 1), opacity 0.5s ease-in;
+            filter: drop-shadow(0 16px 20px rgba(0,0,0,0.65)) drop-shadow(0 4px 8px rgba(0,0,0,0.4));
+        }
+
+        .burgundy-wax-seal {
+            position: relative;
+            width: 86px;
+            height: 86px;
+            border-radius: 48% 52% 47% 53% / 53% 46% 54% 47%;
+            background: 
+              radial-gradient(circle at 30% 25%, rgba(255, 255, 255, 0.5) 0%, transparent 20%),
+              radial-gradient(circle at 70% 70%, var(--wax-gold-powder) 0%, transparent 50%),
+              radial-gradient(circle at 38% 35%, var(--wax-highlight) 0%, var(--wax-red-base) 45%, var(--wax-red-dark) 90%);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            box-shadow: 
+              inset 3px 4px 5px rgba(255, 255, 255, 0.5),
+              inset -4px -5px 8px rgba(0, 0, 0, 0.75),
+              inset 0 0 12px rgba(0, 0, 0, 0.4),
+              0 2px 4px rgba(255, 255, 255, 0.2);
+            overflow: hidden;
+        }
+
+        .burgundy-wax-seal::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 100 100' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='waxNoise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.4' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23waxNoise)' opacity='0.07'/%3E%3C/svg%3E");
+            mix-blend-mode: overlay;
+            pointer-events: none;
+        }
+
+        .wax-inner-stamp {
+            position: relative;
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            background: radial-gradient(circle at 35% 35%, rgba(126, 18, 36, 0.9) 0%, rgba(61, 3, 14, 0.95) 100%);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            box-shadow: 
+              inset 3px 4px 8px rgba(0, 0, 0, 0.85),
+              inset -2px -2px 5px rgba(255, 255, 255, 0.25),
+              0 1px 2px rgba(255, 255, 255, 0.35);
+            border: 1px solid rgba(0, 0, 0, 0.4);
+        }
+
+        .wax-inner-stamp::after {
+            content: '';
+            position: absolute;
+            inset: 3px;
+            border-radius: 50%;
+            border: 1.5px dashed rgba(212, 175, 55, 0.4);
+            box-shadow: 
+              inset 1px 1px 2px rgba(0,0,0,0.6),
+              1px 1px 1px rgba(255,255,255,0.2);
+            pointer-events: none;
+        }
+
+        .wax-initials {
+            font-family: 'Cinzel', 'Georgia', serif;
+            font-size: 1.45rem;
+            font-weight: 700;
+            letter-spacing: 1.5px;
+            background: linear-gradient(135deg, #ffe599 0%, #d4af37 50%, #997a15 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            filter: drop-shadow(-1px -1px 0px rgba(0, 0, 0, 0.8)) drop-shadow(1px 2px 2px rgba(0, 0, 0, 0.9));
+            z-index: 2;
+        }
+
+        .envelope-card.open .wax-seal-wrapper {
+            transform: translate(-50%, -50%) scale(1.4) rotate(15deg);
+            opacity: 0;
+        }
+
+        .golden-light-burst {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            width: 80px;
+            height: 80px;
+            margin-top: -40px;
+            margin-left: -40px;
+            border-radius: 50%;
+            background: radial-gradient(circle, #ffffff 0%, var(--gold-glow) 30%, rgba(212,175,55,0.85) 60%, transparent 80%);
+            opacity: 0;
+            transform: scale(0.1);
+            transition: transform 1.2s cubic-bezier(0.1, 0.8, 0.2, 1), opacity 0.9s ease;
+            z-index: 4;
+            pointer-events: none;
+            mix-blend-mode: screen;
+        }
+
+        .envelope-card.open .golden-light-burst {
+            opacity: 1;
+            transform: scale(32);
+        }
+
+        .tap-prompt-text {
+            position: absolute;
+            bottom: -45px;
+            left: 0;
+            width: 100%;
+            text-align: center;
+            color: #f1e4ef;
+            font-family: 'Cinzel', 'Georgia', serif;
+            font-size: 0.8rem;
+            letter-spacing: 3px;
+            text-transform: uppercase;
+            font-weight: 600;
+            z-index: 5;
+            animation: textGlowPulse 2s infinite;
+        }
+
+        .envelope-card.open .tap-prompt-text {
+            opacity: 0;
+            animation: none;
+        }
+
+        @keyframes textGlowPulse {
+            0%, 100% { opacity: 0.5; }
+            50% { opacity: 1; }
+        }
+
+        /* -------------------------------------------------------------
+           MAIN WEBSITE STYLES
+        ------------------------------------------------------------- */
+        body {
+            background-image: url('ChatGPT Image Aug 18, 2026, 06_03_23 PM.png');
+            background-size: cover;
+            background-position: center;
+            background-repeat: no-repeat;
+            background-attachment: fixed;
+            color: #2B2523;
+            font-family: 'Cormorant Garamond', serif;
+            overflow-x: hidden;
+        }
+
+        .glass-card {
+            background: rgba(253, 251, 247, 0.85);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            border: 1px solid rgba(212, 175, 55, 0.3);
+        }
+
+        .gold-border { border: 1px solid rgba(212, 175, 55, 0.35); }
+
+        .reveal-up, .reveal {
+            opacity: 0;
+            transform: translateY(40px);
+            transition: all 1.2s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+        .reveal-up.active, .reveal.active {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .walk-left {
+            opacity: 0;
+            transform: translateX(-50px);
+            transition: all 1.2s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+        .walk-right {
+            opacity: 0;
+            transform: translateX(50px);
+            transition: all 1.2s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+        .walk-left.active, .walk-right.active {
+            opacity: 1;
+            transform: translateX(0);
+        }
+
+        .gold-shimmer-text {
+            background: linear-gradient(to right, #D4AF37 20%, #FFF 40%, #D4AF37 60%, #C48B8B 80%);
+            background-size: 200% auto;
+            color: #D4AF37;
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            animation: goldShimmer 5s linear infinite;
+        }
+        @keyframes goldShimmer { 0% { background-position: -200px; } 100% { background-position: 300px; } }
+
+        .swatch-shimmer {
+            position: relative;
+            overflow: hidden;
+        }
+        .swatch-shimmer::after {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: linear-gradient(60deg, transparent 30%, rgba(255,255,255,0.4) 50%, transparent 70%);
+            transform: rotate(30deg);
+            animation: shimmerSweep 6s infinite;
+        }
+        @keyframes shimmerSweep {
+            0% { transform: translateX(-100%) rotate(30deg); }
+            20% { transform: translateX(100%) rotate(30deg); }
+            100% { transform: translateX(100%) rotate(30deg); }
+        }
+
+        .flora-sway-slow {
+            transform-origin: bottom center;
+            animation: floraSway 7s ease-in-out infinite alternate;
+        }
+        .flora-sway-fast {
+            transform-origin: bottom center;
+            animation: floraSway 4.5s ease-in-out infinite alternate-reverse;
+        }
+        @keyframes floraSway {
+            0% { transform: rotate(-2deg) translateY(0px); }
+            50% { transform: rotate(1deg) translateY(-2px); }
+            100% { transform: rotate(2.5deg) translateY(1px); }
+        }
+
+        .sun-ray {
+            background: linear-gradient(135deg, rgba(255, 235, 175, 0.18) 0%, rgba(255, 215, 0, 0.05) 50%, rgba(255, 255, 255, 0) 100%);
+            transform-origin: top left;
+            animation: rayGlow 8s ease-in-out infinite alternate;
+        }
+        @keyframes rayGlow {
+            0% { opacity: 0.5; transform: scale(1) rotate(0deg); }
+            100% { opacity: 0.95; transform: scale(1.08) rotate(1.5deg); }
+        }
+
+        .enchanted-haze {
+            background: radial-gradient(circle at 50% 30%, rgba(255, 248, 220, 0.25), rgba(88, 17, 26, 0.04) 70%, transparent 100%);
+        }
+
+        .story-level {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 40px;
+            margin-bottom: 70px;
+        }
+
+        .story-level.reverse {
+            flex-direction: row-reverse;
+        }
+
+        .story-image-container {
+            flex: 0 0 60%;
+            max-width: 60%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .story-img {
+            width: 100%;
+            height: auto;
+            max-height: 750px;
+            object-fit: contain;
+            border-radius: 16px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.15);
+            border: 1px solid rgba(212, 175, 55, 0.3);
+        }
+
+        .story-content {
+            flex: 0 0 35%;
+            max-width: 35%;
+        }
+
+        @keyframes equalizing {
+            0% { height: 4px; }
+            50% { height: 16px; }
+            100% { height: 4px; }
+        }
+        .eq-bar {
+            width: 3px;
+            background-color: #F7E7CE;
+            border-radius: 2px;
+        }
+        .eq-bar-1 { animation: equalizing 1s ease-in-out infinite; }
+        .eq-bar-2 { animation: equalizing 1.2s ease-in-out infinite 0.2s; }
+        .eq-bar-3 { animation: equalizing 0.8s ease-in-out infinite 0.4s; }
+
+        @media (max-width: 850px) {
+            .story-level, 
+            .story-level.reverse {
+                flex-direction: column;
+            }
+
+            .story-image-container,
+            .story-content {
+                flex: 0 0 100%;
+                max-width: 100%;
+            }
+        }
+    </style>
+</head>
+<body class="relative selection:bg-oldrose selection:text-white">
+
+    <!-- ENVELOPE OPENING OVERLAY -->
+    <div class="envelope-overlay-screen" id="envelopeOverlay">
+      <div class="envelope-card" id="envelopeCard">
+        <div class="paper-texture"></div>
+
+        <div class="embossed-details"></div>
+        <div class="gold-corner gc-tl"></div>
+        <div class="gold-corner gc-tr"></div>
+        <div class="gold-corner gc-bl"></div>
+        <div class="gold-corner gc-br"></div>
+
+        <div class="envelope-flap flap-left">
+          <div class="paper-texture"></div>
+        </div>
+        <div class="envelope-flap flap-right">
+          <div class="paper-texture"></div>
+        </div>
+        <div class="envelope-flap flap-bottom">
+          <div class="paper-texture"></div>
+        </div>
+
+        <div class="envelope-top-flap">
+          <div class="paper-texture"></div>
+        </div>
+
+        <div class="wax-seal-wrapper">
+          <div class="burgundy-wax-seal">
+            <div class="wax-inner-stamp">
+              <span class="wax-initials">AL</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="golden-light-burst"></div>
+
+        <div class="tap-prompt-text">Tap to Open</div>
+      </div>
+    </div>
+
+    <!-- READING PROGRESS BAR -->
+    <div id="scrollProgress" class="fixed top-0 left-0 h-1 bg-gradient-to-r from-antiqueGold via-oldrose to-burgundy z-50 transition-all duration-150 w-0"></div>
+
+    <!-- BACKGROUND AUDIO ELEMENT -->
+    <audio id="bgAudio" loop preload="auto">
+        <source src="Palagi by TJ Monterde.mp3" type="audio/mpeg">
+        <source src="Palagi by TJ Monterde (Violin Cover by Bono).mp3" type="audio/mpeg">
+        Your browser does not support the audio element.
+    </audio>
+
+    <!-- FLOATING MUSIC TOGGLE BUTTON -->
+    <button id="musicToggle" onclick="toggleAudio()" class="fixed bottom-6 right-6 z-50 bg-burgundy/90 text-champagne px-5 py-3.5 rounded-full border border-antiqueGold shadow-2xl flex items-center space-x-3 transition-all duration-300 hover:scale-105 active:scale-95 backdrop-blur-md group" aria-label="Toggle Background Music">
+        <div id="visualizer" class="hidden flex items-end space-x-1 h-5 w-4">
+            <span class="eq-bar eq-bar-1"></span>
+            <span class="eq-bar eq-bar-2"></span>
+            <span class="eq-bar eq-bar-3"></span>
+        </div>
+        <span id="musicIcon" class="text-lg">🔇</span>
+        <span id="musicText" class="font-montserrat text-[11px] tracking-wider uppercase font-semibold text-champagne">Play "Palagi"</span>
+    </button>
+
+    <!-- NAVIGATION BAR -->
+    <nav class="fixed top-0 left-0 w-full z-40 bg-pearl/90 backdrop-blur-md border-b border-antiqueGold/20 py-4 px-6 md:px-12 flex justify-between items-center">
+        <a href="#hero" class="font-script text-3xl text-burgundy font-bold">A &amp; L</a>
+        <div class="hidden lg:flex space-x-6 font-montserrat text-xs tracking-[0.15em] text-burgundy uppercase font-medium">
+            <a href="#hero" class="hover:text-antiqueGold transition-colors">Home</a>
+            <a href="#parents" class="hover:text-antiqueGold transition-colors">Parents</a>
+            <a href="#story" class="hover:text-antiqueGold transition-colors">Our Story</a>
+            <a href="#entourage" class="hover:text-antiqueGold transition-colors">Entourage</a>
+            <a href="#attire" class="hover:text-antiqueGold transition-colors">Attire Guide</a>
+            <a href="#schedule" class="hover:text-antiqueGold transition-colors">Schedule &amp; Map</a>
+            <a href="#gift-ideas" class="hover:text-antiqueGold transition-colors">Gift Ideas</a>
+            <a href="#hashtag" class="hover:text-antiqueGold transition-colors">Hashtag</a>
+        </div>
+        <a href="#rsvp" class="bg-burgundy text-champagne px-5 py-2 rounded-full font-montserrat text-xs tracking-widest hover:bg-deepBurgundy transition-all shadow-md uppercase">RSVP</a>
+    </nav>
+
+    <!-- HERO SECTION -->
+    <section id="hero" class="min-h-screen relative flex items-center justify-center text-center px-4 pt-24 pb-16 bg-gradient-to-b from-silkBg/70 via-pearl/60 to-silkBg/70 backdrop-blur-[2px] overflow-hidden">
+        <div id="rainContainer" class="absolute inset-0 pointer-events-none"></div>
+
+        <div class="max-w-4xl space-y-6 reveal-up relative z-10">
+            <span class="font-montserrat text-xs tracking-[0.4em] text-antiqueGold uppercase font-semibold block">Nuestra Señora de los Ángeles • Leonora's Place</span>
+            <h1 class="font-playfair text-6xl md:text-8xl text-burgundy font-light">Angelo &amp; Lucydelle</h1>
+            <p class="font-script text-4xl text-oldrose">"Sa Bawat Araw ay Palagi kitang Pipiliin."</p>
+            <div class="w-32 h-[1px] bg-gradient-to-r from-transparent via-antiqueGold to-transparent mx-auto"></div>
+            
+            <div class="pt-4">
+                <a href="#countdown" class="inline-block p-6 md:p-8 border-2 border-antiqueGold/40 rounded-full hover:border-burgundy transition-all bg-white/60 backdrop-blur-md">
+                    <p class="font-montserrat text-xs tracking-[0.3em] uppercase text-burgundy font-semibold">Saturday</p>
+                    <p class="font-garamond text-3xl text-charcoal my-1 font-medium">October 24 • 2026</p>
+                    <p class="font-montserrat text-[10px] tracking-widest text-antiqueGold uppercase">Binangonan, Rizal</p>
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- COUNTDOWN TIMER -->
+    <section id="countdown" class="py-16 bg-white/90 backdrop-blur-md border-y border-antiqueGold/20 px-6 relative z-10">
+        <div class="max-w-5xl mx-auto text-center space-y-8 reveal">
+            <span class="font-script text-5xl text-oldrose">Counting Down To Forever</span>
+            <div class="grid grid-cols-2 md:grid-cols-4 gap-6 max-w-3xl mx-auto">
+                <div class="p-6 rounded-2xl bg-paper/90 gold-border text-center"><span id="days" class="font-playfair text-5xl text-burgundy font-semibold">00</span><span class="font-montserrat text-[10px] uppercase tracking-widest text-antiqueGold block mt-2">Days</span></div>
+                <div class="p-6 rounded-2xl bg-paper/90 gold-border text-center"><span id="hours" class="font-playfair text-5xl text-burgundy font-semibold">00</span><span class="font-montserrat text-[10px] uppercase tracking-widest text-antiqueGold block mt-2">Hours</span></div>
+                <div class="p-6 rounded-2xl bg-paper/90 gold-border text-center"><span id="minutes" class="font-playfair text-5xl text-burgundy font-semibold">00</span><span class="font-montserrat text-[10px] uppercase tracking-widest text-antiqueGold block mt-2">Minutes</span></div>
+                <div class="p-6 rounded-2xl bg-paper/90 gold-border text-center"><span id="seconds" class="font-playfair text-5xl text-burgundy font-semibold gold-shimmer-text">00</span><span class="font-montserrat text-[10px] uppercase tracking-widest text-antiqueGold block mt-2">Seconds</span></div>
+            </div>
+        </div>
+    </section>
+
+    <!-- PARENTS' TRIBUTE SECTION -->
+    <section id="parents" class="py-24 bg-gradient-to-b from-silkBg/80 via-pearl/80 to-silkBg/80 backdrop-blur-md border-b border-antiqueGold/20 px-6 relative z-10">
+        <div class="max-w-5xl mx-auto text-center space-y-12">
+            <div class="reveal">
+                <span class="font-montserrat text-xs tracking-[0.4em] text-antiqueGold uppercase font-semibold block">Roots of Our Love</span>
+                <h2 class="font-playfair text-4xl md:text-6xl text-burgundy font-light mt-2">With Hearts Full of Gratitude</h2>
+                <div class="w-24 h-[1px] bg-antiqueGold/40 mx-auto mt-4"></div>
+            </div>
+
+            <div class="glass-card p-8 md:p-12 rounded-3xl max-w-3xl mx-auto text-center space-y-4 shadow-xl gold-border reveal-up">
+                <p class="font-script text-3xl md:text-4xl text-oldrose">"Everything we are, and everything we are to become, began with you."</p>
+                <p class="font-garamond text-xl md:text-2xl text-charcoal/80 leading-relaxed italic">
+                    To our wonderful parents, thank you for your selfless love, quiet sacrifices, and unending wisdom. You taught us how to love, how to give, and how to build a home. Everything that brought us to this beautiful day—and every blessing that lies ahead—is a reflection of the love you have showered upon us. We carry your hearts with us as we step into forever.
+                </p>
+            </div>
+
+            <div class="grid md:grid-cols-2 gap-8 max-w-4xl mx-auto pt-4">
+                <div class="glass-card p-8 rounded-3xl text-center space-y-4 border-2 border-antiqueGold/30 hover:border-antiqueGold transition-all duration-500 shadow-md reveal-up">
+                    <span class="font-montserrat text-xs tracking-[0.3em] text-antiqueGold uppercase font-bold block">Parents of the Bride</span>
+                    <div class="w-12 h-[1px] bg-antiqueGold/40 mx-auto"></div>
+                    <div class="space-y-1">
+                        <p class="font-playfair text-2xl md:text-3xl text-burgundy font-medium">Mr. Delfin O. Aragones</p>
+                        <p class="font-garamond text-lg text-charcoal/60 italic">&amp;</p>
+                        <p class="font-playfair text-2xl md:text-3xl text-burgundy font-medium">Mrs. Lucila R. Aragones</p>
+                    </div>
+                </div>
+
+                <div class="glass-card p-8 rounded-3xl text-center space-y-4 border-2 border-antiqueGold/30 hover:border-antiqueGold transition-all duration-500 shadow-md reveal-up">
+                    <span class="font-montserrat text-xs tracking-[0.3em] text-antiqueGold uppercase font-bold block">Parents of the Groom</span>
+                    <div class="w-12 h-[1px] bg-antiqueGold/40 mx-auto"></div>
+                    <div class="space-y-1">
+                        <p class="font-playfair text-2xl md:text-3xl text-burgundy font-medium">Mr. Lorenzo N. Grefal</p>
+                        <p class="font-garamond text-lg text-charcoal/60 italic">&amp;</p>
+                        <p class="font-playfair text-2xl md:text-3xl text-burgundy font-medium">Mrs. Gina R. Grefal</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- INTEGRATED OUR STORY SECTION -->
+    <section id="story" class="py-28 bg-paper/80 backdrop-blur-md border-b border-antiqueGold/20 px-6 relative z-10 overflow-hidden">
+        <div class="max-w-7xl mx-auto">
+            <div class="text-center space-y-4 mb-20 reveal">
+                <span class="font-montserrat text-xs tracking-[0.4em] text-antiqueGold uppercase font-semibold block">Chapters of Us</span>
+                <h2 class="font-playfair text-5xl md:text-7xl text-burgundy font-light">OUR STORY</h2>
+                <p class="font-script text-4xl text-oldrose">"8 Major Levels to Forever"</p>
+                <div class="w-32 h-[1px] bg-gradient-to-r from-transparent via-antiqueGold to-transparent mx-auto mt-4"></div>
+            </div>
+
+            <!-- LEVEL 1 -->
+            <div class="story-level reveal-up">
+                <div class="story-image-container">
+                    <img src="IMAGE 1.png" alt="Level 1" class="story-img">
+                </div>
+                <div class="story-content glass-card p-8 rounded-3xl border-2 border-antiqueGold/30 hover:border-antiqueGold transition-all duration-500 shadow-lg space-y-3">
+                    <span class="font-montserrat text-xs tracking-widest text-antiqueGold uppercase font-bold bg-antiqueGold/10 px-3 py-1 rounded-full border border-antiqueGold/30 inline-block">April 2022</span>
+                    <h3 class="font-playfair text-3xl text-burgundy font-medium">Level 1</h3>
+                    <p class="font-garamond text-xl text-charcoal/80 leading-relaxed italic">
+                        Met during teachers' training at Child Jesus of Prague School (CJPS). Started with Facebook messages, bakery morning greetings, and late-night talks.
+                    </p>
+                </div>
+            </div>
+
+            <!-- LEVEL 2 -->
+            <div class="story-level reverse reveal-up">
+                <div class="story-image-container">
+                    <img src="IMAGE 2.png" alt="Level 2" class="story-img">
+                </div>
+                <div class="story-content glass-card p-8 rounded-3xl border-2 border-antiqueGold/30 hover:border-antiqueGold transition-all duration-500 shadow-lg space-y-3">
+                    <span class="font-montserrat text-xs tracking-widest text-antiqueGold uppercase font-bold bg-antiqueGold/10 px-3 py-1 rounded-full border border-antiqueGold/30 inline-block">August 13, 2022</span>
+                    <h3 class="font-playfair text-3xl text-burgundy font-medium">Level 2</h3>
+                    <p class="font-garamond text-xl text-charcoal/80 leading-relaxed italic">
+                        After coffee dates in Binangonan, an apology Cadbury chocolate, meeting Elle's parents, and a sweet courtship, Elle officially said YES to Gelo on August 13, 2022.
+                    </p>
+                </div>
+            </div>
+
+            <!-- LEVEL 3 -->
+            <div class="story-level reveal-up">
+                <div class="story-image-container">
+                    <img src="IMAGE 3.png" alt="Level 3" class="story-img">
+                </div>
+                <div class="story-content glass-card p-8 rounded-3xl border-2 border-antiqueGold/30 hover:border-antiqueGold transition-all duration-500 shadow-lg space-y-3">
+                    <span class="font-montserrat text-xs tracking-widest text-antiqueGold uppercase font-bold bg-antiqueGold/10 px-3 py-1 rounded-full border border-antiqueGold/30 inline-block">May 2023</span>
+                    <h3 class="font-playfair text-3xl text-burgundy font-medium">Level 3</h3>
+                    <p class="font-garamond text-xl text-charcoal/80 leading-relaxed italic">
+                        Gelo supported Elle through her licensure exam preparations. On May 19, 2023, Elle passed the LET exam, and together they celebrated becoming Licensed Professional Teachers at the PICC.
+                    </p>
+                </div>
+            </div>
+
+            <!-- LEVEL 4 -->
+            <div class="story-level reverse reveal-up">
+                <div class="story-image-container">
+                    <img src="IMAGE 4.png" alt="Level 4" class="story-img">
+                </div>
+                <div class="story-content glass-card p-8 rounded-3xl border-2 border-antiqueGold/30 hover:border-antiqueGold transition-all duration-500 shadow-lg space-y-3">
+                    <span class="font-montserrat text-xs tracking-widest text-antiqueGold uppercase font-bold bg-antiqueGold/10 px-3 py-1 rounded-full border border-antiqueGold/30 inline-block">2024</span>
+                    <h3 class="font-playfair text-3xl text-burgundy font-medium">Level 4</h3>
+                    <p class="font-garamond text-xl text-charcoal/80 leading-relaxed italic">
+                        Both advanced into public school education—Gelo joined DepEd at Taytay Senior High School and Elle joined as Teacher I at Ithan Elementary School.
+                    </p>
+                </div>
+            </div>
+
+            <!-- LEVEL 5 -->
+            <div class="story-level reveal-up">
+                <div class="story-image-container">
+                    <img src="IMAGE 5.png" alt="Level 5" class="story-img">
+                </div>
+                <div class="story-content glass-card p-8 rounded-3xl border-2 border-antiqueGold/30 hover:border-antiqueGold transition-all duration-500 shadow-lg space-y-3">
+                    <span class="font-montserrat text-xs tracking-widest text-antiqueGold uppercase font-bold bg-antiqueGold/10 px-3 py-1 rounded-full border border-antiqueGold/30 inline-block">Building Blocks</span>
+                    <h3 class="font-playfair text-3xl text-burgundy font-medium">Level 5</h3>
+                    <p class="font-garamond text-xl text-charcoal/80 leading-relaxed italic">
+                        Building a strong foundation together before marriage—Elle committed to completing her Master's Degree, and Gelo supported his younger brother Zoren through college.
+                    </p>
+                </div>
+            </div>
+
+            <!-- LEVEL 6 -->
+            <div class="story-level reverse reveal-up">
+                <div class="story-image-container">
+                    <img src="IMAGE 6.png" alt="Level 6" class="story-img">
+                </div>
+                <div class="story-content glass-card p-8 rounded-3xl border-2 border-antiqueGold/30 hover:border-antiqueGold transition-all duration-500 shadow-lg space-y-3">
+                    <span class="font-montserrat text-xs tracking-widest text-antiqueGold uppercase font-bold bg-antiqueGold/10 px-3 py-1 rounded-full border border-antiqueGold/30 inline-block">Milestone Achieved</span>
+                    <h3 class="font-playfair text-3xl text-burgundy font-medium">Level 6</h3>
+                    <p class="font-garamond text-xl text-charcoal/80 leading-relaxed italic">
+                        Through dedication and teamwork, Elle successfully graduated with her Master's Degree, and Zoren completed his Bachelor's Degree.
+                    </p>
+                </div>
+            </div>
+
+            <!-- LEVEL 7 -->
+            <div class="story-level reveal-up">
+                <div class="story-image-container">
+                    <img src="IMAGE 7.png" alt="Level 7" class="story-img">
+                </div>
+                <div class="story-content glass-card p-8 rounded-3xl border-2 border-antiqueGold/30 hover:border-antiqueGold transition-all duration-500 shadow-lg space-y-3">
+                    <span class="font-montserrat text-xs tracking-widest text-antiqueGold uppercase font-bold bg-antiqueGold/10 px-3 py-1 rounded-full border border-antiqueGold/30 inline-block">May 2024</span>
+                    <h3 class="font-playfair text-3xl text-burgundy font-medium">Level 7</h3>
+                    <p class="font-garamond text-xl text-charcoal/80 leading-relaxed italic">
+                        Following the passing of Gelo's father on May 2, 2024, Elle stood by Gelo's side. With love and strength, they decided to honor his memory by continuing their shared plans for the future.
+                    </p>
+                </div>
+            </div>
+
+            <!-- LEVEL 8 -->
+            <div class="story-level reverse reveal-up">
+                <div class="story-image-container">
+                    <img src="IMAGE 8.png" alt="Level 8" class="story-img">
+                </div>
+                <div class="story-content glass-card p-8 rounded-3xl border-2 border-antiqueGold/50 hover:border-antiqueGold transition-all duration-500 shadow-xl space-y-3 bg-gradient-to-br from-pearl via-white to-champagne/20">
+                    <span class="font-montserrat text-xs tracking-widest text-burgundy uppercase font-bold bg-antiqueGold/30 px-3 py-1 rounded-full border border-antiqueGold inline-block">The Proposal 💍</span>
+                    <h3 class="font-playfair text-3xl text-burgundy font-semibold">Level 8</h3>
+                    <p class="font-garamond text-xl text-charcoal/90 leading-relaxed italic">
+                        Under the starry night sky at Skyview Cafe in Angono, Rizal, Gelo asked, "Will you marry me?" and Elle said YES for the second time!
+                    </p>
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- ENTOURAGE SECTION -->
+    <section id="entourage" class="relative py-28 px-4 md:px-8 bg-gradient-to-b from-silkBg/80 via-pearl/80 to-silkBg/80 backdrop-blur-md border-t border-antiqueGold/20 overflow-hidden">
+        
+        <div id="cherryContainer" class="absolute inset-0 pointer-events-none"></div>
+
+        <div class="max-w-4xl mx-auto text-center space-y-4 mb-24 reveal-up relative z-10">
+            <span class="font-montserrat text-xs tracking-[0.4em] text-antiqueGold uppercase font-semibold">Editorial Feature • The Wedding Party</span>
+            <h2 class="font-playfair text-5xl md:text-7xl text-burgundy font-light">The People Who Walk Beside Us</h2>
+            <div class="w-32 h-[1px] bg-gradient-to-r from-transparent via-antiqueGold to-transparent mx-auto mt-4"></div>
+        </div>
+
+        <!-- PRINCIPAL SPONSORS -->
+        <div id="sponsorGardenContainer" class="max-w-7xl mx-auto mb-36 relative z-10 rounded-[2.5rem] overflow-hidden shadow-2xl border-2 border-antiqueGold/40 bg-gradient-to-b from-[#FAF6F0]/90 via-[#FDFBF7]/90 to-[#FAF5EB]/90 backdrop-blur-md">
+            
+            <div class="absolute inset-0 pointer-events-none z-10 overflow-hidden">
+                <div class="sun-ray absolute -top-24 -left-24 w-[600px] h-[700px] opacity-70 pointer-events-none"></div>
+                <div class="sun-ray absolute -top-24 right-10 w-[500px] h-[600px] opacity-40 pointer-events-none"></div>
+                <div class="enchanted-haze absolute inset-0 pointer-events-none"></div>
+                <div class="absolute inset-0 shadow-[inset_0_0_100px_rgba(61,11,18,0.08)] pointer-events-none"></div>
+            </div>
+
+            <canvas id="gardenCanvas" class="absolute inset-0 w-full h-full z-20 pointer-events-none"></canvas>
+
+            <div class="relative z-30 p-8 md:p-16">
+                <div class="text-center mb-16 reveal-up">
+                    <span class="font-script text-5xl text-oldrose">Section I</span>
+                    <h3 class="font-playfair text-4xl md:text-6xl text-burgundy mt-1 font-light tracking-wide">The Guiding Hearts</h3>
+                    <p class="font-garamond text-xl text-charcoal/70 mt-2 max-w-xl mx-auto italic">An enchanted sanctuary honoring our distinguished principal sponsors</p>
+                </div>
+
+                <div class="grid lg:grid-cols-12 gap-12 items-center">
+                    
+                    <div class="lg:col-span-6 relative flex justify-center items-center py-6 min-h-[500px]">
+                        <svg class="w-full max-w-lg h-auto overflow-visible flora-sway-slow" viewBox="0 0 500 520" fill="none">
+                            <defs>
+                                <linearGradient id="roseGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                                    <stop offset="0%" stop-color="#E8B4B8"/>
+                                    <stop offset="50%" stop-color="#C48B8B"/>
+                                    <stop offset="100%" stop-color="#58111A"/>
+                                </linearGradient>
+                                <linearGradient id="cherryGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                                    <stop offset="0%" stop-color="#FFF0F5"/>
+                                    <stop offset="70%" stop-color="#FFB6C1"/>
+                                    <stop offset="100%" stop-color="#E88898"/>
+                                </linearGradient>
+                                <linearGradient id="hydrangeaGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                                    <stop offset="0%" stop-color="#E6E6FA"/>
+                                    <stop offset="60%" stop-color="#B0C4DE"/>
+                                    <stop offset="100%" stop-color="#7B68EE"/>
+                                </linearGradient>
+                                <linearGradient id="stemGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+                                    <stop offset="0%" stop-color="#6B8E23"/>
+                                    <stop offset="50%" stop-color="#4A6B22"/>
+                                    <stop offset="100%" stop-color="#2D4214"/>
+                                </linearGradient>
+                                <radialGradient id="sunGlow" cx="50%" cy="50%" r="50%">
+                                    <stop offset="0%" stop-color="rgba(243, 229, 171, 0.6)"/>
+                                    <stop offset="100%" stop-color="rgba(243, 229, 171, 0)"/>
+                                </radialGradient>
+                            </defs>
+
+                            <circle cx="250" cy="180" r="140" fill="url(#sunGlow)"/>
+                            <circle cx="120" cy="120" r="40" fill="rgba(255,255,255,0.4)" filter="blur(8px)"/>
+                            <circle cx="380" cy="220" r="60" fill="rgba(247,231,206,0.5)" filter="blur(10px)"/>
+
+                            <path d="M 50 500 Q 80 320 140 280 Q 200 350 260 500 Z" fill="#2E4018" opacity="0.35"/>
+                            <path d="M 220 500 Q 280 260 360 270 Q 440 320 480 500 Z" fill="#213310" opacity="0.4"/>
+
+                            <g transform="translate(100, 320) scale(0.95)" class="flora-sway-fast">
+                                <circle cx="0" cy="0" rx="45" ry="40" fill="url(#hydrangeaGrad)" opacity="0.9"/>
+                                <circle cx="-15" cy="-10" r="10" fill="#D8BFD8"/>
+                                <circle cx="15" cy="-12" r="12" fill="#E6E6FA"/>
+                                <circle cx="-5" cy="15" r="11" fill="#C71585" opacity="0.6"/>
+                                <circle cx="12" cy="10" r="9" fill="#FFF"/>
+                            </g>
+
+                            <g transform="translate(380, 260) scale(0.9)">
+                                <path d="M0,200 L0,0" stroke="url(#stemGrad)" stroke-width="4"/>
+                                <ellipse cx="0" cy="-10" rx="8" ry="16" fill="#9370DB"/>
+                                <ellipse cx="0" cy="-30" rx="9" ry="18" fill="#8A2BE2"/>
+                                <ellipse cx="0" cy="-50" rx="7" ry="14" fill="#9932CC"/>
+                                <ellipse cx="0" cy="-70" rx="5" ry="10" fill="#E6E6FA"/>
+                            </g>
+
+                            <path d="M 250 520 Q 240 360 250 210" stroke="url(#stemGrad)" stroke-width="7" stroke-linecap="round"/>
+                            <path d="M 248 340 Q 180 330 140 360 Q 190 390 246 355" fill="#3B5323"/>
+                            <path d="M 252 290 Q 320 270 360 300 Q 310 330 250 302" fill="#2D4214"/>
+
+                            <g transform="translate(250, 200)" id="mainFlowerLanding">
+                                <ellipse cx="0" cy="10" rx="42" ry="32" fill="#3D0B12"/>
+                                <path d="M -30 -10 C -45 -30 0 -55 35 -30 C 50 0 30 35 0 35 C -35 35 -45 0 -30 -10 Z" fill="url(#roseGrad)"/>
+                                <path d="M -20 -15 C -30 -35 10 -45 25 -20 C 35 5 15 25 0 22 C -20 22 -28 5 -20 -15 Z" fill="#58111A"/>
+                                <path d="M -10 -10 C -15 -25 10 -30 15 -10 C 20 5 15 15 0 12 C -10 12 -12 0 -10 -10 Z" fill="#E8B4B8"/>
+                                <circle cx="0" cy="-5" r="4" fill="#D4AF37"/>
+                            </g>
+
+                            <g transform="translate(160, 240) scale(0.75)">
+                                <path d="M0,150 L0,0" stroke="url(#stemGrad)" stroke-width="3"/>
+                                <circle cx="0" cy="0" r="12" fill="#FFD700"/>
+                                <ellipse cx="0" cy="-22" rx="6" ry="14" fill="#FFF"/>
+                                <ellipse cx="0" cy="22" rx="6" ry="14" fill="#FFF"/>
+                                <ellipse cx="-22" cy="0" rx="14" ry="6" fill="#FFF"/>
+                                <ellipse cx="22" cy="0" rx="14" ry="6" fill="#FFF"/>
+                            </g>
+
+                            <g transform="translate(320, 210) scale(0.8)" class="flora-sway-slow">
+                                <path d="M0,0 Q 30 40 40 120" stroke="url(#stemGrad)" stroke-width="3" fill="none"/>
+                                <path d="M15,25 Q 10,35 20,38 Q 25,30 15,25 Z" fill="#FFF"/>
+                                <path d="M28,55 Q 23,65 33,68 Q 38,60 28,55 Z" fill="#FFF"/>
+                                <path d="M36,85 Q 31,95 41,98 Q 46,90 36,85 Z" fill="#FFF"/>
+                            </g>
+
+                            <g transform="translate(120, 160) scale(0.85)">
+                                <path d="M0,0 L-10,20 M0,0 L15,15" stroke="url(#stemGrad)" stroke-width="2"/>
+                                <circle cx="-10" cy="20" r="10" fill="url(#cherryGrad)"/>
+                                <circle cx="15" cy="15" r="12" fill="url(#cherryGrad)"/>
+                            </g>
+                        </svg>
+                    </div>
+
+                    <div class="lg:col-span-6 space-y-6">
+                        <div class="flex items-center justify-between border-b border-antiqueGold/30 pb-3">
+                            <h4 class="font-playfair text-3xl text-burgundy">Principal Sponsors Directory</h4>
+                            <span class="font-montserrat text-[10px] tracking-widest text-antiqueGold uppercase font-bold bg-antiqueGold/10 px-3 py-1 rounded-full border border-antiqueGold/30">Honored Guests</span>
+                        </div>
+                        
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 font-garamond text-xl">
+                            <!-- Ninongs -->
+                            <div class="space-y-2 bg-pearl/90 p-5 rounded-2xl border border-antiqueGold/30 shadow-sm backdrop-blur-md">
+                                <span class="font-montserrat text-xs tracking-widest text-burgundy font-bold uppercase block mb-3 border-b border-antiqueGold/20 pb-1">Ninongs</span>
+                                <p class="hover:text-antiqueGold hover:translate-x-1 cursor-pointer transition-all duration-300 flex items-center gap-2" onclick="openSponsorModal('Agustin Tan Jr.', 'Ninong')"><span class="text-antiqueGold text-xs">✦</span> Agustin Tan Jr.</p>
+                                <p class="hover:text-antiqueGold hover:translate-x-1 cursor-pointer transition-all duration-300 flex items-center gap-2" onclick="openSponsorModal('Melvin Cruz', 'Ninong')"><span class="text-antiqueGold text-xs">✦</span> Melvin Cruz</p>
+                                <p class="hover:text-antiqueGold hover:translate-x-1 cursor-pointer transition-all duration-300 flex items-center gap-2" onclick="openSponsorModal('Nelson Sepato', 'Ninong')"><span class="text-antiqueGold text-xs">✦</span> Nelson Sepato</p>
+                                <p class="hover:text-antiqueGold hover:translate-x-1 cursor-pointer transition-all duration-300 flex items-center gap-2" onclick="openSponsorModal('Percival Lucso', 'Ninong')"><span class="text-antiqueGold text-xs">✦</span> Percival Lucso</p>
+                                <p class="hover:text-antiqueGold hover:translate-x-1 cursor-pointer transition-all duration-300 flex items-center gap-2" onclick="openSponsorModal('Gil Anore', 'Ninong')"><span class="text-antiqueGold text-xs">✦</span> Gil Anore</p>
+                                <p class="hover:text-antiqueGold hover:translate-x-1 cursor-pointer transition-all duration-300 flex items-center gap-2" onclick="openSponsorModal('Karl Leo Discutido', 'Ninong')"><span class="text-antiqueGold text-xs">✦</span> Karl Leo Discutido</p>
+                                <p class="hover:text-antiqueGold hover:translate-x-1 cursor-pointer transition-all duration-300 flex items-center gap-2" onclick="openSponsorModal('Marlo F. Cabanganan', 'Ninong')"><span class="text-antiqueGold text-xs">✦</span> Marlo F. Cabanganan</p>
+                                <p class="hover:text-antiqueGold hover:translate-x-1 cursor-pointer transition-all duration-300 flex items-center gap-2" onclick="openSponsorModal('Raymundo Aragones', 'Ninong')"><span class="text-antiqueGold text-xs">✦</span> Raymundo Aragones</p>
+                                <p class="hover:text-antiqueGold hover:translate-x-1 cursor-pointer transition-all duration-300 flex items-center gap-2" onclick="openSponsorModal('Jaspher Bernardo', 'Ninong')"><span class="text-antiqueGold text-xs">✦</span> Jaspher Bernardo</p>
+                                <p class="hover:text-antiqueGold hover:translate-x-1 cursor-pointer transition-all duration-300 flex items-center gap-2" onclick="openSponsorModal('Leonardo Cerda Jr.', 'Ninong')"><span class="text-antiqueGold text-xs">✦</span> Leonardo Cerda Jr.</p>
+                            </div>
+
+                            <!-- Ninangs -->
+                            <div class="space-y-2 bg-pearl/90 p-5 rounded-2xl border border-antiqueGold/30 shadow-sm backdrop-blur-md">
+                                <span class="font-montserrat text-xs tracking-widest text-burgundy font-bold uppercase block mb-3 border-b border-antiqueGold/20 pb-1">Ninangs</span>
+                                <p class="hover:text-antiqueGold hover:translate-x-1 cursor-pointer transition-all duration-300 flex items-center gap-2" onclick="openSponsorModal('Margie Tan', 'Ninang')"><span class="text-antiqueGold text-xs">✦</span> Margie Tan</p>
+                                <p class="hover:text-antiqueGold hover:translate-x-1 cursor-pointer transition-all duration-300 flex items-center gap-2" onclick="openSponsorModal('Rosediminda Cruz', 'Ninang')"><span class="text-antiqueGold text-xs">✦</span> Rosediminda Cruz</p>
+                                <p class="hover:text-antiqueGold hover:translate-x-1 cursor-pointer transition-all duration-300 flex items-center gap-2" onclick="openSponsorModal('Joan T. Santiago', 'Ninang')"><span class="text-antiqueGold text-xs">✦</span> Joan T. Santiago</p>
+                                <p class="hover:text-antiqueGold hover:translate-x-1 cursor-pointer transition-all duration-300 flex items-center gap-2" onclick="openSponsorModal('Crystal Lucso', 'Ninang')"><span class="text-antiqueGold text-xs">✦</span> Crystal Lucso</p>
+                                <p class="hover:text-antiqueGold hover:translate-x-1 cursor-pointer transition-all duration-300 flex items-center gap-2" onclick="openSponsorModal('Mirasol Milagrosa', 'Ninang')"><span class="text-antiqueGold text-xs">✦</span> Mirasol Milagrosa</p>
+                                <p class="hover:text-antiqueGold hover:translate-x-1 cursor-pointer transition-all duration-300 flex items-center gap-2" onclick="openSponsorModal('Catherine Discutido', 'Ninang')"><span class="text-antiqueGold text-xs">✦</span> Catherine Discutido</p>
+                                <p class="hover:text-antiqueGold hover:translate-x-1 cursor-pointer transition-all duration-300 flex items-center gap-2" onclick="openSponsorModal('Janice L. Hilao', 'Ninang')"><span class="text-antiqueGold text-xs">✦</span> Janice L. Hilao</p>
+                                <p class="hover:text-antiqueGold hover:translate-x-1 cursor-pointer transition-all duration-300 flex items-center gap-2" onclick="openSponsorModal('Marietta Teodoro', 'Ninang')"><span class="text-antiqueGold text-xs">✦</span> Marietta Teodoro</p>
+                                <p class="hover:text-antiqueGold hover:translate-x-1 cursor-pointer transition-all duration-300 flex items-center gap-2" onclick="openSponsorModal('Jennifer Marangi', 'Ninang')"><span class="text-antiqueGold text-xs">✦</span> Jennifer Marangi</p>
+                                <p class="hover:text-antiqueGold hover:translate-x-1 cursor-pointer transition-all duration-300 flex items-center gap-2" onclick="openSponsorModal('Carina Cerda', 'Ninang')"><span class="text-antiqueGold text-xs">✦</span> Carina Cerda</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- SECONDARY SPONSORS -->
+        <div class="max-w-6xl mx-auto mb-36 relative z-10">
+            <div class="text-center mb-16 reveal-up">
+                <span class="font-script text-5xl text-oldrose">Section II</span>
+                <h3 class="font-playfair text-4xl md:text-5xl text-burgundy mt-1">Secondary Sponsors</h3>
+                <p class="font-garamond text-xl text-charcoal/70 mt-2 max-w-xl mx-auto italic">Those who light our path, clothe us in protection, and bind our hearts together.</p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8 reveal-up">
+                <div class="glass-card p-8 rounded-3xl text-center space-y-4 hover:-translate-y-2 transition-all duration-500 border-2 border-antiqueGold/30 hover:border-antiqueGold group shadow-lg">
+                    <div class="text-5xl group-hover:scale-110 transition-transform">🕯️</div>
+                    <span class="font-montserrat text-xs tracking-[0.2em] text-antiqueGold uppercase font-bold block">Candle Sponsors</span>
+                    <p class="font-garamond text-base text-charcoal/70 italic px-2">To enlighten our path and guide our journey together.</p>
+                    <div class="w-12 h-[1px] bg-antiqueGold/40 mx-auto my-3"></div>
+                    <div class="space-y-1">
+                        <p class="font-playfair text-2xl text-burgundy font-medium">Maricar Aralar</p>
+                        <p class="font-garamond text-sm text-charcoal/60 italic">&amp;</p>
+                        <p class="font-playfair text-2xl text-burgundy font-medium">Raymond Linatoc</p>
+                    </div>
+                </div>
+
+                <div class="glass-card p-8 rounded-3xl text-center space-y-4 hover:-translate-y-2 transition-all duration-500 border-2 border-antiqueGold/30 hover:border-antiqueGold group shadow-lg">
+                    <div class="text-5xl group-hover:scale-110 transition-transform">👰</div>
+                    <span class="font-montserrat text-xs tracking-[0.2em] text-antiqueGold uppercase font-bold block">Veil Sponsors</span>
+                    <p class="font-garamond text-base text-charcoal/70 italic px-2">To clothe us in unity and protect our bond.</p>
+                    <div class="w-12 h-[1px] bg-antiqueGold/40 mx-auto my-3"></div>
+                    <div class="space-y-1">
+                        <p class="font-playfair text-2xl text-burgundy font-medium">Angela Bueza</p>
+                        <p class="font-garamond text-sm text-charcoal/60 italic">&amp;</p>
+                        <p class="font-playfair text-2xl text-burgundy font-medium">Carl Angelo Ocampo</p>
+                    </div>
+                </div>
+
+                <div class="glass-card p-8 rounded-3xl text-center space-y-4 hover:-translate-y-2 transition-all duration-500 border-2 border-antiqueGold/30 hover:border-antiqueGold group shadow-lg">
+                    <div class="text-5xl group-hover:scale-110 transition-transform">♾️</div>
+                    <span class="font-montserrat text-xs tracking-[0.2em] text-antiqueGold uppercase font-bold block">Cord Sponsors</span>
+                    <p class="font-garamond text-base text-charcoal/70 italic px-2">To bind our hearts in everlasting love.</p>
+                    <div class="w-12 h-[1px] bg-antiqueGold/40 mx-auto my-3"></div>
+                    <div class="space-y-1">
+                        <p class="font-playfair text-2xl text-burgundy font-medium">Lorna Grefal</p>
+                        <p class="font-garamond text-sm text-charcoal/60 italic">&amp;</p>
+                        <p class="font-playfair text-2xl text-burgundy font-medium">Joseph Lirio</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- MAID OF HONOR & BEST MAN -->
+        <div class="max-w-6xl mx-auto mb-36 relative z-10">
+            <div class="text-center mb-16 reveal-up">
+                <span class="font-script text-5xl text-oldrose">Section III</span>
+                <h3 class="font-playfair text-4xl md:text-5xl text-burgundy mt-1">Our Closest Confidants</h3>
+            </div>
+
+            <div class="grid md:grid-cols-2 gap-8 items-center relative">
+                <div class="hidden md:flex absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 z-20 w-20 h-20 bg-burgundy text-champagne rounded-full border-2 border-antiqueGold justify-center items-center shadow-2xl font-script text-3xl">
+                    A&amp;L
+                </div>
+
+                <div class="glass-card rounded-3xl p-8 md:p-10 text-center space-y-6 hover:shadow-2xl transition-all duration-500 reveal-up border-2 border-antiqueGold/40 group cursor-pointer" onclick="openSponsorModal('Mary Edralyn Ditablan', 'Maid of Honor • Special Feature')">
+                    <span class="font-montserrat text-xs tracking-[0.3em] text-antiqueGold uppercase font-semibold">Maid of Honor</span>
+                    <h4 class="font-playfair text-4xl text-burgundy group-hover:text-antiqueGold transition-colors">Mary Edralyn Ditablan</h4>
+                    <div class="w-full h-80 rounded-2xl overflow-hidden border-2 border-antiqueGold/30 relative shadow-md">
+                        <img src="9fc3aef3-05f0-443b-9fd0-a5a6f51b39fc.jpg" alt="Mary Edralyn Ditablan - Maid of Honor" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700">
+                    </div>
+                    <p class="font-garamond text-xl text-charcoal/80 italic">"Sister of the heart, guardian of secrets, and unwavering support."</p>
+                </div>
+
+                <div class="glass-card rounded-3xl p-8 md:p-10 text-center space-y-6 hover:shadow-2xl transition-all duration-500 reveal-up border-2 border-antiqueGold/40 group cursor-pointer" onclick="openSponsorModal('Zoren Grefal', 'Best Man • Special Feature')">
+                    <span class="font-montserrat text-xs tracking-[0.3em] text-antiqueGold uppercase font-semibold">Best Man</span>
+                    <h4 class="font-playfair text-4xl text-burgundy group-hover:text-antiqueGold transition-colors">Zoren Grefal</h4>
+                    <div class="w-full h-80 rounded-2xl overflow-hidden border-2 border-antiqueGold/30 relative shadow-md">
+                        <img src="ChatGPT Image Aug 4, 2026, 05_13_18 PM.png" alt="Zoren Grefal - Best Man" class="w-full h-full object-cover object-center group-hover:scale-105 transition-transform duration-700">
+                    </div>
+                    <p class="font-garamond text-xl text-charcoal/80 italic">"Brother in arms, companion through all of life's greatest adventures."</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- BRIDESMAIDS & GROOMSMEN -->
+        <div class="max-w-6xl mx-auto mb-36 relative z-10">
+            <div class="text-center mb-16 reveal-up">
+                <span class="font-script text-5xl text-oldrose">Section IV</span>
+                <h3 class="font-playfair text-4xl md:text-5xl text-burgundy mt-1">Our Chosen Family</h3>
+            </div>
+
+            <div class="relative">
+                <div class="hidden md:block absolute top-0 bottom-0 left-1/2 -translate-x-1/2 w-[1px] bg-gradient-to-b from-transparent via-antiqueGold/50 to-transparent"></div>
+
+                <div class="grid md:grid-cols-2 gap-8 md:gap-16">
+                    <!-- Bridesmaids -->
+                    <div class="space-y-4">
+                        <h4 class="font-montserrat text-xs tracking-[0.3em] uppercase text-burgundy text-center font-bold mb-6 border-b border-antiqueGold/20 pb-2">Bridesmaids</h4>
+                        <div class="walk-left glass-card p-5 rounded-2xl flex items-center space-x-4 border border-antiqueGold/20">
+                            <div class="w-14 h-14 rounded-full bg-oldrose/20 flex justify-center items-center font-script text-2xl text-burgundy">PF</div>
+                            <div><h5 class="font-playfair text-2xl text-burgundy">Pearl Joy Franco</h5><p class="font-garamond text-base text-charcoal/70 italic">Bridesmaid</p></div>
+                        </div>
+                        <div class="walk-left glass-card p-5 rounded-2xl flex items-center space-x-4 border border-antiqueGold/20">
+                            <div class="w-14 h-14 rounded-full bg-oldrose/20 flex justify-center items-center font-script text-2xl text-burgundy">MA</div>
+                            <div><h5 class="font-playfair text-2xl text-burgundy">Maricar Aralar</h5><p class="font-garamond text-base text-charcoal/70 italic">Bridesmaid</p></div>
+                        </div>
+                        <div class="walk-left glass-card p-5 rounded-2xl flex items-center space-x-4 border border-antiqueGold/20">
+                            <div class="w-14 h-14 rounded-full bg-oldrose/20 flex justify-center items-center font-script text-2xl text-burgundy">AR</div>
+                            <div><h5 class="font-playfair text-2xl text-burgundy">Ayesha Reonico</h5><p class="font-garamond text-base text-charcoal/70 italic">Bridesmaid</p></div>
+                        </div>
+                        <div class="walk-left glass-card p-5 rounded-2xl flex items-center space-x-4 border border-antiqueGold/20">
+                            <div class="w-14 h-14 rounded-full bg-oldrose/20 flex justify-center items-center font-script text-2xl text-burgundy">MD</div>
+                            <div><h5 class="font-playfair text-2xl text-burgundy">Marifer Divinagracia</h5><p class="font-garamond text-base text-charcoal/70 italic">Bridesmaid</p></div>
+                        </div>
+                        <div class="walk-left glass-card p-5 rounded-2xl flex items-center space-x-4 border border-antiqueGold/20">
+                            <div class="w-14 h-14 rounded-full bg-oldrose/20 flex justify-center items-center font-script text-2xl text-burgundy">LN</div>
+                            <div><h5 class="font-playfair text-2xl text-burgundy">Lovely Narciso</h5><p class="font-garamond text-base text-charcoal/70 italic">Bridesmaid</p></div>
+                        </div>
+                        <div class="walk-left glass-card p-5 rounded-2xl flex items-center space-x-4 border border-antiqueGold/20">
+                            <div class="w-14 h-14 rounded-full bg-oldrose/20 flex justify-center items-center font-script text-2xl text-burgundy">KM</div>
+                            <div><h5 class="font-playfair text-2xl text-burgundy">Karla Manuel</h5><p class="font-garamond text-base text-charcoal/70 italic">Bridesmaid</p></div>
+                        </div>
+                        <div class="walk-left glass-card p-5 rounded-2xl flex items-center space-x-4 border border-antiqueGold/20">
+                            <div class="w-14 h-14 rounded-full bg-oldrose/20 flex justify-center items-center font-script text-2xl text-burgundy">LG</div>
+                            <div><h5 class="font-playfair text-2xl text-burgundy">Lorna Grefal</h5><p class="font-garamond text-base text-charcoal/70 italic">Bridesmaid</p></div>
+                        </div>
+                        <div class="walk-left glass-card p-5 rounded-2xl flex items-center space-x-4 border border-antiqueGold/20">
+                            <div class="w-14 h-14 rounded-full bg-oldrose/20 flex justify-center items-center font-script text-2xl text-burgundy">AB</div>
+                            <div><h5 class="font-playfair text-2xl text-burgundy">Angela Bueza</h5><p class="font-garamond text-base text-charcoal/70 italic">Bridesmaid</p></div>
+                        </div>
+                        <div class="walk-left glass-card p-5 rounded-2xl flex items-center space-x-4 border border-antiqueGold/20">
+                            <div class="w-14 h-14 rounded-full bg-oldrose/20 flex justify-center items-center font-script text-2xl text-burgundy">KC</div>
+                            <div><h5 class="font-playfair text-2xl text-burgundy">Khizzia Cruz</h5><p class="font-garamond text-base text-charcoal/70 italic">Bridesmaid</p></div>
+                        </div>
+                    </div>
+
+                    <!-- Groomsmen -->
+                    <div class="space-y-4">
+                        <h4 class="font-montserrat text-xs tracking-[0.3em] uppercase text-burgundy text-center font-bold mb-6 border-b border-antiqueGold/20 pb-2">Groomsmen</h4>
+                        <div class="walk-right glass-card p-5 rounded-2xl flex items-center space-x-4 border border-antiqueGold/20">
+                            <div class="w-14 h-14 rounded-full bg-champagne/50 flex justify-center items-center font-script text-2xl text-burgundy">JL</div>
+                            <div><h5 class="font-playfair text-2xl text-burgundy">Joseph Lirio</h5><p class="font-garamond text-base text-charcoal/70 italic">Groomsman</p></div>
+                        </div>
+                        <div class="walk-right glass-card p-5 rounded-2xl flex items-center space-x-4 border border-antiqueGold/20">
+                            <div class="w-14 h-14 rounded-full bg-champagne/50 flex justify-center items-center font-script text-2xl text-burgundy">RL</div>
+                            <div><h5 class="font-playfair text-2xl text-burgundy">Raymond Linatoc</h5><p class="font-garamond text-base text-charcoal/70 italic">Groomsman</p></div>
+                        </div>
+                        <div class="walk-right glass-card p-5 rounded-2xl flex items-center space-x-4 border border-antiqueGold/20">
+                            <div class="w-14 h-14 rounded-full bg-champagne/50 flex justify-center items-center font-script text-2xl text-burgundy">CO</div>
+                            <div><h5 class="font-playfair text-2xl text-burgundy">Carl Angelo Ocampo</h5><p class="font-garamond text-base text-charcoal/70 italic">Groomsman</p></div>
+                        </div>
+                        <div class="walk-right glass-card p-5 rounded-2xl flex items-center space-x-4 border border-antiqueGold/20">
+                            <div class="w-14 h-14 rounded-full bg-champagne/50 flex justify-center items-center font-script text-2xl text-burgundy">JA</div>
+                            <div><h5 class="font-playfair text-2xl text-burgundy">John Delwin Aragones</h5><p class="font-garamond text-base text-charcoal/70 italic">Groomsman</p></div>
+                        </div>
+                        <div class="walk-right glass-card p-5 rounded-2xl flex items-center space-x-4 border border-antiqueGold/20">
+                            <div class="w-14 h-14 rounded-full bg-champagne/50 flex justify-center items-center font-script text-2xl text-burgundy">DP</div>
+                            <div><h5 class="font-playfair text-2xl text-burgundy">Dwight James Pontillas</h5><p class="font-garamond text-base text-charcoal/70 italic">Groomsman</p></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- LITTLE BLESSINGS -->
+        <div class="max-w-6xl mx-auto relative z-10">
+            <div class="text-center mb-16 reveal-up">
+                <span class="font-script text-5xl text-oldrose">Section V</span>
+                <h3 class="font-playfair text-4xl md:text-5xl text-burgundy mt-1">Our Little Blessings</h3>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 reveal-up">
+                <div class="glass-card p-8 rounded-3xl text-center space-y-4 hover:-translate-y-2 transition-all duration-500 border border-antiqueGold/30 group">
+                    <div class="text-5xl group-hover:scale-110 transition-transform">📖</div>
+                    <span class="font-montserrat text-[10px] tracking-widest text-antiqueGold uppercase font-bold block">Bible Bearer</span>
+                    <h4 class="font-playfair text-2xl text-burgundy">Khizzia Cruz</h4>
+                </div>
+                <div class="glass-card p-8 rounded-3xl text-center space-y-4 hover:-translate-y-2 transition-all duration-500 border border-antiqueGold/30 group">
+                    <div class="text-5xl group-hover:scale-110 transition-transform">💍</div>
+                    <span class="font-montserrat text-[10px] tracking-widest text-antiqueGold uppercase font-bold block">Ring Bearer</span>
+                    <h4 class="font-playfair text-2xl text-burgundy">Anfonzo Aragones</h4>
+                </div>
+                <div class="glass-card p-8 rounded-3xl text-center space-y-4 hover:-translate-y-2 transition-all duration-500 border border-antiqueGold/30 group">
+                    <div class="text-5xl group-hover:scale-110 transition-transform">🪙</div>
+                    <span class="font-montserrat text-[10px] tracking-widest text-antiqueGold uppercase font-bold block">Coin Bearer</span>
+                    <h4 class="font-playfair text-2xl text-burgundy">Renzo Francisco</h4>
+                </div>
+                <div class="glass-card p-8 rounded-3xl text-center space-y-4 hover:-translate-y-2 transition-all duration-500 border border-antiqueGold/30 group">
+                    <div class="text-5xl group-hover:scale-110 transition-transform">🌸</div>
+                    <span class="font-montserrat text-[10px] tracking-widest text-antiqueGold uppercase font-bold block">Flower Girl</span>
+                    <h4 class="font-playfair text-2xl text-burgundy">Avierie Sarmiento</h4>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ATTIRE GUIDE -->
+    <section id="attire" class="py-28 bg-paper/80 backdrop-blur-md border-t border-antiqueGold/20 px-6 relative z-10 overflow-hidden">
+        <div class="max-w-5xl mx-auto space-y-16 reveal">
+            <div class="text-center space-y-3">
+                <span class="font-script text-5xl text-oldrose">Elegance &amp; Harmony</span>
+                <h2 class="font-playfair text-4xl md:text-6xl text-burgundy mt-1 font-light">What to Wear</h2>
+                <p class="font-garamond text-2xl text-charcoal/80 italic max-w-2xl mx-auto pt-2">
+                    "We kindly request our guests to dress in Formal or Semi-Formal attire."
+                </p>
+                <div class="w-24 h-[1px] bg-antiqueGold/40 mx-auto mt-4"></div>
+            </div>
+
+            <div class="grid md:grid-cols-2 gap-8 max-w-3xl mx-auto text-center">
+                <div class="glass-card p-8 rounded-3xl border border-antiqueGold/30 space-y-4 hover:-translate-y-1 transition-transform">
+                    <svg class="w-16 h-16 mx-auto text-burgundy opacity-80" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.2">
+                        <path d="M6 3L10 8L12 4L14 8L18 3L20 21H4L6 3Z"/>
+                        <path d="M12 4V21"/>
+                        <path d="M10 8L12 12L14 8"/>
+                    </svg>
+                    <h3 class="font-playfair text-2xl text-burgundy">Gentlemen</h3>
+                    <p class="font-garamond text-lg text-charcoal/70 italic">Formal Suit &amp; Tie or Barong Tagalog with Dress Pants.</p>
+                </div>
+
+                <div class="glass-card p-8 rounded-3xl border border-antiqueGold/30 space-y-4 hover:-translate-y-1 transition-transform">
+                    <svg class="w-16 h-16 mx-auto text-burgundy opacity-80" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.2">
+                        <path d="M9 3C9 3 12 5 15 3L17 9L15 12L19 21H5L9 12L7 9L9 3Z"/>
+                        <path d="M9 3L12 7L15 3"/>
+                    </svg>
+                    <h3 class="font-playfair text-2xl text-burgundy">Ladies</h3>
+                    <p class="font-garamond text-lg text-charcoal/70 italic">Floor-length Evening Gowns or Elegant Mid-Length Cocktail Dresses.</p>
+                </div>
+            </div>
+
+            <div class="space-y-6">
+                <h3 class="font-montserrat text-xs tracking-[0.3em] text-antiqueGold uppercase text-center font-bold">Our Wedding Color Palette</h3>
+                
+                <div class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-5 gap-6">
+                    <div class="glass-card p-5 rounded-2xl text-center space-y-3 swatch-shimmer group border border-antiqueGold/30">
+                        <div class="w-full h-20 rounded-xl bg-burgundy shadow-inner transition-transform group-hover:scale-105"></div>
+                        <span class="font-playfair text-xl text-burgundy block font-semibold">Burgundy</span>
+                        <span class="font-montserrat text-[10px] tracking-widest text-antiqueGold uppercase block">Primary Motif</span>
+                    </div>
+
+                    <div class="glass-card p-5 rounded-2xl text-center space-y-3 swatch-shimmer group border border-antiqueGold/30">
+                        <div class="w-full h-20 rounded-xl bg-oldrose shadow-inner transition-transform group-hover:scale-105"></div>
+                        <span class="font-playfair text-xl text-burgundy block font-semibold">Old Rose</span>
+                        <span class="font-montserrat text-[10px] tracking-widest text-antiqueGold uppercase block">Accent Tone</span>
+                    </div>
+
+                    <div class="glass-card p-5 rounded-2xl text-center space-y-3 swatch-shimmer group border border-antiqueGold/30">
+                        <div class="w-full h-20 rounded-xl bg-champagne shadow-inner transition-transform group-hover:scale-105"></div>
+                        <span class="font-playfair text-xl text-burgundy block font-semibold">Champagne</span>
+                        <span class="font-montserrat text-[10px] tracking-widest text-antiqueGold uppercase block">Warm Gold</span>
+                    </div>
+
+                    <div class="glass-card p-5 rounded-2xl text-center space-y-3 swatch-shimmer group border border-antiqueGold/30">
+                        <div class="w-full h-20 rounded-xl bg-roseGold shadow-inner transition-transform group-hover:scale-105"></div>
+                        <span class="font-playfair text-xl text-burgundy block font-semibold">Rose Gold</span>
+                        <span class="font-montserrat text-[10px] tracking-widest text-antiqueGold uppercase block">Soft Shimmer</span>
+                    </div>
+
+                    <div class="glass-card p-5 rounded-2xl text-center space-y-3 swatch-shimmer group border border-antiqueGold/30">
+                        <div class="w-full h-20 rounded-xl bg-sage shadow-inner transition-transform group-hover:scale-105"></div>
+                        <span class="font-playfair text-xl text-burgundy block font-semibold">Muted Sage</span>
+                        <span class="font-montserrat text-[10px] tracking-widest text-antiqueGold uppercase block">Botanical</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="max-w-2xl mx-auto">
+                <div class="p-8 rounded-3xl bg-gradient-to-r from-pearl/90 via-white/90 to-pearl/90 border-2 border-antiqueGold/60 text-center space-y-3 shadow-xl relative overflow-hidden backdrop-blur-md">
+                    <div class="absolute -right-6 -bottom-6 text-6xl opacity-10">🕊️</div>
+                    <span class="font-montserrat text-xs tracking-[0.3em] text-antiqueGold uppercase font-bold">Bridal Courtesy Notice</span>
+                    <p class="font-script text-3xl md:text-4xl text-burgundy">"White is reserved exclusively for our beautiful Bride."</p>
+                    <p class="font-garamond text-base text-charcoal/70 italic">We kindly ask our guests to avoid wearing white, cream, or off-white attire.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- SCHEDULE & MAPS -->
+    <section id="schedule" class="py-28 bg-burgundy/90 backdrop-blur-md text-cream px-6 relative overflow-hidden">
+        <div id="starsContainer" class="absolute inset-0 pointer-events-none"></div>
+
+        <div class="max-w-5xl mx-auto text-center space-y-12 reveal relative z-10">
+            <div>
+                <span class="font-script text-5xl text-oldrose">Celebration Details</span>
+                <h2 class="font-playfair text-4xl md:text-5xl text-cream mt-2">Schedule &amp; Venues</h2>
+            </div>
+            
+            <div class="grid md:grid-cols-2 gap-8 text-left">
+                <div class="p-8 border border-antiqueGold/40 rounded-3xl bg-black/30 space-y-4 backdrop-blur-md">
+                    <span class="font-montserrat text-xs text-oldrose uppercase font-semibold">2:00 PM • Nuptial Mass</span>
+                    <h3 class="font-playfair text-3xl text-cream">Nuestra Señora de los Ángeles</h3>
+                    <p class="font-garamond text-xl text-cream/90">Binangonan, Rizal</p>
+                    <a href="https://www.google.com/maps/search/?api=1&query=Nuestra+Senora+de+los+Angeles+Parish+Binangonan+Rizal" target="_blank" class="inline-block mt-4 text-xs font-montserrat tracking-widest text-antiqueGold uppercase underline font-bold">Open Location Pin →</a>
+                </div>
+
+                <div class="p-8 border border-antiqueGold/40 rounded-3xl bg-black/30 space-y-4 backdrop-blur-md">
+                    <span class="font-montserrat text-xs text-oldrose uppercase font-semibold">5:00 PM • Reception</span>
+                    <h3 class="font-playfair text-3xl text-cream">Leonora's Place</h3>
+                    <p class="font-garamond text-xl text-cream/90">Ellaville Resort, Binangonan, Rizal</p>
+                    <a href="https://www.google.com/maps/search/?api=1&query=Leonoras+Place+Ellaville+Resort+Binangonan+Rizal" target="_blank" class="inline-block mt-4 text-xs font-montserrat tracking-widest text-antiqueGold uppercase underline font-bold">Open Location Pin →</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- GIFT IDEAS SECTION -->
+    <section id="gift-ideas" class="py-28 bg-gradient-to-b from-silkBg/80 via-pearl/80 to-silkBg/80 backdrop-blur-md border-t border-antiqueGold/20 px-6 relative z-10">
+        <div class="max-w-5xl mx-auto text-center space-y-12 reveal">
+            <div>
+                <span class="font-script text-5xl text-oldrose">Tokens of Love</span>
+                <h2 class="font-playfair text-4xl md:text-5xl text-burgundy mt-2">Gift Ideas</h2>
+                <p class="font-garamond text-xl text-charcoal/80 mt-3 max-w-2xl mx-auto italic">
+                    "Your presence at our wedding is the greatest gift of all. However, should you wish to honor us with a gift, here are a few ideas as we begin our new life together."
+                </p>
+            </div>
+
+            <div class="grid md:grid-cols-3 gap-8 text-left">
+                <div class="glass-card p-8 rounded-3xl border border-antiqueGold/30 hover:border-antiqueGold transition-all duration-500 shadow-md space-y-4 hover:-translate-y-1">
+                    <div class="w-14 h-14 rounded-full bg-burgundy/10 flex items-center justify-center text-2xl text-burgundy">💌</div>
+                    <span class="font-montserrat text-xs tracking-widest text-antiqueGold uppercase font-bold block">Monetary Gifts</span>
+                    <h3 class="font-playfair text-2xl text-burgundy">Monetary Blessing</h3>
+                    <p class="font-garamond text-lg text-charcoal/80 leading-relaxed">
+                        With all that we have, we've been truly blessed. Your presence is what we request. But if you desire to give nonetheless, a monetary gift to seed our future savings will be received with profound gratitude.
+                    </p>
+                    <div class="pt-2 border-t border-antiqueGold/20 text-xs font-montserrat tracking-wider text-burgundy/70 uppercase">
+                        ✦ Envelope Registry / GCash Available at Venue
+                    </div>
+                </div>
+
+                <div class="glass-card p-8 rounded-3xl border border-antiqueGold/30 hover:border-antiqueGold transition-all duration-500 shadow-md space-y-4 hover:-translate-y-1">
+                    <div class="w-14 h-14 rounded-full bg-burgundy/10 flex items-center justify-center text-2xl text-burgundy">🏡</div>
+                    <span class="font-montserrat text-xs tracking-widest text-antiqueGold uppercase font-bold block">Homemaking</span>
+                    <h3 class="font-playfair text-2xl text-burgundy">Housewares</h3>
+                    <p class="font-garamond text-lg text-charcoal/80 leading-relaxed">
+                        Items that help build our cozy nest are dearly cherished—such as quality bed linens, kitchenware, cookware sets, elegant dining pieces, or small home appliances that bring warmth to our daily life.
+                    </p>
+                    <div class="pt-2 border-t border-antiqueGold/20 text-xs font-montserrat tracking-wider text-burgundy/70 uppercase">
+                        ✦ Kitchen, Bedroom &amp; Dining Essentials
+                    </div>
+                </div>
+
+                <div class="glass-card p-8 rounded-3xl border border-antiqueGold/30 hover:border-antiqueGold transition-all duration-500 shadow-md space-y-4 hover:-translate-y-1">
+                    <div class="w-14 h-14 rounded-full bg-burgundy/10 flex items-center justify-center text-2xl text-burgundy">🛋️</div>
+                    <span class="font-montserrat text-xs tracking-widest text-antiqueGold uppercase font-bold block">Future Foundation</span>
+                    <h3 class="font-playfair text-2xl text-burgundy">Capital Items</h3>
+                    <p class="font-garamond text-lg text-charcoal/80 leading-relaxed">
+                        For those who wish to contribute toward larger investments—such as major household appliances, furniture for our new living room, or our honeymoon fund—group contributions are warmly welcomed!
+                    </p>
+                    <div class="pt-2 border-t border-antiqueGold/20 text-xs font-montserrat tracking-wider text-burgundy/70 uppercase">
+                        ✦ Major Appliances &amp; Furniture Fund
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- HASHTAG SECTION -->
+    <section id="hashtag" class="py-20 bg-gradient-to-r from-burgundy/90 via-deepBurgundy/90 to-burgundy/90 text-cream px-6 text-center relative z-10 backdrop-blur-md">
+        <div class="max-w-4xl mx-auto space-y-6 reveal">
+            <span class="font-montserrat text-xs tracking-[0.4em] text-antiqueGold uppercase font-semibold">Share Your Favorite Memories</span>
+            <h2 class="font-playfair text-3xl md:text-4xl text-cream">Tag Us On Social Media</h2>
+            <div class="inline-flex items-center space-x-3 bg-white/10 px-8 py-5 rounded-full border-2 border-antiqueGold/60 cursor-pointer hover:bg-white/20 transition-all" onclick="copyHashtag()">
+                <span id="hashtagText" class="font-montserrat text-2xl md:text-4xl font-bold text-goldGlow gold-shimmer-text">#ELLEfoundGELOckyone</span>
+            </div>
+            <p id="copyToast" class="font-garamond text-oldrose italic text-xl h-6 opacity-0 transition-opacity">Copied to clipboard!</p>
+        </div>
+    </section>
+
+    <!-- DETAILED RSVP SECTION -->
+    <section id="rsvp" class="py-28 bg-white/90 backdrop-blur-md border-t border-antiqueGold/20 px-6 relative z-10">
+        <div class="max-w-3xl mx-auto text-center reveal">
+            <span class="font-script text-5xl text-oldrose">Join Our Celebration</span>
+            <h2 class="font-playfair text-4xl text-burgundy mt-2">RSVP</h2>
+            <p class="font-garamond text-xl text-charcoal/70 mt-2 mb-8">Kindly respond on or before September 24, 2026</p>
+
+            <div class="bg-paper/90 p-4 md:p-8 rounded-3xl gold-border shadow-xl backdrop-blur-md">
+                <div class="w-full overflow-hidden rounded-2xl border border-antiqueGold/30">
+                    <iframe 
+                        src="https://docs.google.com/forms/d/e/1FAIpQLSde6zzV7PYM2nrK4rdC0GpYoNZwSxwIedyzkzE7_o6Fe6BEHA/viewform?embedded=true" 
+                        width="100%" 
+                        height="900" 
+                        frameborder="0" 
+                        marginheight="0" 
+                        marginwidth="0" 
+                        class="w-full bg-white rounded-2xl">
+                        Loading RSVP Form…
+                    </iframe>
+                </div>
+
+                <div class="mt-6 text-center">
+                    <a href="https://docs.google.com/forms/d/e/1FAIpQLSde6zzV7PYM2nrK4rdC0GpYoNZwSxwIedyzkzE7_o6Fe6BEHA/viewform?usp=publish-editor" 
+                       target="_blank" 
+                       rel="noopener noreferrer" 
+                       class="inline-block py-3 px-8 bg-burgundy text-champagne font-montserrat text-xs uppercase tracking-widest rounded-xl font-bold hover:bg-deepBurgundy transition-all shadow-md">
+                        Open RSVP Form in New Window ↗
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- FOOTER SECTION -->
+    <footer class="py-12 bg-burgundy/90 backdrop-blur-md text-champagne text-center font-garamond border-t border-antiqueGold/30 relative z-10">
+        <p class="font-script text-4xl text-champagne">Angelo &amp; Lucydelle</p>
+        <p class="font-montserrat text-xs tracking-widest uppercase mt-2 text-antiqueGold">October 24, 2026 • Binangonan, Rizal</p>
+    </footer>
+
+    <!-- MODAL FOR SPONSORS -->
+    <div id="sponsorModal" class="fixed inset-0 bg-black/60 backdrop-blur-md hidden justify-center items-center z-50 p-4">
+        <div class="glass-card bg-pearl max-w-lg w-full p-8 rounded-3xl space-y-4 border-2 border-antiqueGold relative text-center shadow-2xl">
+            <button onclick="closeSponsorModal()" class="absolute top-4 right-4 text-burgundy text-2xl font-bold">&times;</button>
+            <span id="modalRole" class="font-montserrat text-xs tracking-widest text-antiqueGold uppercase font-bold"></span>
+            <h3 id="modalName" class="font-playfair text-3xl text-burgundy"></h3>
+            <p class="font-script text-3xl text-oldrose">With heartfelt gratitude</p>
+            <p class="font-garamond text-lg text-charcoal/80 italic">"Thank you for standing beside us as our guiding light, sharing your wisdom and blessings as we embark on this sacred chapter together."</p>
+        </div>
+    </div>
+
+    <!-- MAIN INTERACTIVE SCRIPTS -->
+    <script>
+        // AUDIO & ENVELOPE CONTROLLER
+        const audio = document.getElementById('bgAudio');
+        const musicIcon = document.getElementById('musicIcon');
+        const musicText = document.getElementById('musicText');
+        const visualizer = document.getElementById('visualizer');
+        let isPlaying = false;
+
+        function updateButtonState(playing) {
+            isPlaying = playing;
+            if (playing) {
+                musicIcon.innerText = "🎵";
+                musicText.innerText = "Playing Palagi";
+                visualizer.classList.remove("hidden");
+                visualizer.classList.add("flex");
+            } else {
+                musicIcon.innerText = "🔇";
+                musicText.innerText = "Play \"Palagi\"";
+                visualizer.classList.remove("flex");
+                visualizer.classList.add("hidden");
+            }
+        }
+
+        function toggleAudio() {
+            if (isPlaying) {
+                audio.pause();
+                updateButtonState(false);
+            } else {
+                audio.play().then(() => {
+                    updateButtonState(true);
+                }).catch(err => {
+                    console.warn("Playback request prevented by browser:", err);
+                });
+            }
+        }
+
+        // ENVELOPE UNVEILING LOGIC
+        document.addEventListener('DOMContentLoaded', () => {
+            const envelopeCard = document.getElementById('envelopeCard');
+            const envelopeOverlay = document.getElementById('envelopeOverlay');
+
+            envelopeCard.addEventListener('click', () => {
+                envelopeCard.classList.add('open');
+
+                // Auto-play background audio upon unsealing
+                if (audio) {
+                    audio.play().then(() => {
+                        updateButtonState(true);
+                    }).catch(err => {
+                        console.warn("Autoplay blocked on envelope click:", err);
+                    });
+                }
+
+                setTimeout(() => {
+                    envelopeOverlay.classList.add('dismissed');
+                }, 1200);
+            });
+        });
+
+        // READING PROGRESS BAR & SCROLL EVENTS
+        window.addEventListener('scroll', () => {
+            const winScroll = document.body.scrollTop || document.documentElement.scrollTop;
+            const height = document.documentElement.scrollHeight - document.documentElement.clientHeight;
+            const scrolled = (winScroll / height) * 100;
+            document.getElementById('scrollProgress').style.width = scrolled + '%';
+        });
+
+        // Lenis Smooth Scroll
+        if (typeof Lenis !== 'undefined') {
+            const lenis = new Lenis({ duration: 1.2, smooth: true });
+            function raf(time) { lenis.raf(time); requestAnimationFrame(raf); }
+            requestAnimationFrame(raf);
+        }
+
+        // Scroll Reveals Observer
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) entry.target.classList.add('active');
+            });
+        }, { threshold: 0.1 });
+
+        document.querySelectorAll('.reveal-up, .reveal, .walk-left, .walk-right').forEach((el) => observer.observe(el));
+
+        // Countdown Timer
+        const weddingDate = new Date("October 24, 2026 14:00:00").getTime();
+        setInterval(() => {
+            const now = new Date().getTime();
+            const diff = weddingDate - now;
+            if (diff > 0) {
+                document.getElementById("days").innerText = Math.floor(diff / (1000 * 60 * 60 * 24));
+                document.getElementById("hours").innerText = Math.floor((diff % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+                document.getElementById("minutes").innerText = Math.floor((diff % (1000 * 60 * 60)) / (1000 * 60));
+                document.getElementById("seconds").innerText = Math.floor((diff % (1000 * 60)) / 1000);
+            }
+        }, 1000);
+
+        // Modal Functions
+        function openSponsorModal(name, role) {
+            document.getElementById('modalName').innerText = name;
+            document.getElementById('modalRole').innerText = role;
+            const modal = document.getElementById('sponsorModal');
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+        }
+
+        function closeSponsorModal() {
+            const modal = document.getElementById('sponsorModal');
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+        }
+
+        function copyHashtag() {
+            navigator.clipboard.writeText("#ELLEfoundGELOckyone");
+            const toast = document.getElementById("copyToast");
+            toast.classList.remove("opacity-0");
+            setTimeout(() => toast.classList.add("opacity-0"), 2500);
+        }
+    </script>
+</body>
+</html>
